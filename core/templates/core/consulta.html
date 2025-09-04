@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #1a237e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 1000px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        h1 {
+            color: #1a237e;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .data-selector {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="date"] {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f5f5f5;
+        }
+
+        .actions {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin-left: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-exportar {
+            background-color: #fdd835;
+            color: black;
+        }
+
+        .btn-imprimir {
+            background-color: #1e88e5;
+            color: white;
+        }
+
+        .btn-voltar {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background-color: #1e88e5;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Consulta</h1>
+        <div class="data-selector">
+            <form method="get">
+                <label for="data">Selecionar data:</label>
+                <input type="date" id="data" name="data" value="{{ data_selecionada|date:'Y-m-d' }}">
+                <button type="submit" class="btn btn-imprimir">Buscar</button>
+                <button type="submit" name="exportar" value="1" class="btn btn-exportar">Exportar</button>
+                <button type="button" onclick="window.print()" class="btn btn-imprimir">Imprimir</button>
+            </form>
+        </div>
+
+        <table>
+            <tr>
+                <th>Data</th>
+                <th>MCI</th>
+                <th>Descrição</th>
+            </tr>
+            {% for registro in page_obj %}
+            <tr>
+                <td>{{ registro.data|date:"d/m/Y" }}</td>
+                <td>{{ registro.mci }}</td>
+                <td>{{ registro.descricao }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="3">Nenhum registro encontrado.</td></tr>
+            {% endfor %}
+        </table>
+
+        <div class="actions">
+            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+        </div>
+    </div>
+    <a href="{% url 'home' %}" class="btn-voltar">Voltar</a>
+</body>
+</html>
